@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuan Ling — Systematic Quantitative Research</title>
+<meta name="description" content="Independent systematic multi-asset research and trading. Open research book: fourteen reproducible studies, config-pinned and regression-gated.">
+<style>
+  :root{
+    --bg:#fbfbfa; --panel:#ffffff; --ink:#1a1a18; --muted:#6b6b66;
+    --line:#e4e4df; --accent:#1b4d3e; --accent-soft:#eef3f1; --code:#f4f4f1;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#111312; --panel:#181b1a; --ink:#e9e9e5; --muted:#9a9a94;
+      --line:#282c2a; --accent:#7fbfa6; --accent-soft:#17211d; --code:#1d211f;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.65 ui-serif, Georgia, "Iowan Old Style", "Times New Roman", serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:64px 24px 96px}
+  h1{font-size:34px; line-height:1.15; margin:0 0 6px; letter-spacing:-.015em}
+  .tag{color:var(--muted); font-size:15px; margin:0 0 26px}
+  .lede{font-size:18.5px; line-height:1.6; margin:0 0 8px}
+  h2{
+    font-size:12.5px; letter-spacing:.13em; text-transform:uppercase;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-weight:650; color:var(--accent); margin:52px 0 14px;
+    padding-bottom:7px; border-bottom:1px solid var(--line);
+  }
+  h3{font-size:17px; margin:26px 0 6px; line-height:1.35}
+  h3 .n{color:var(--muted); font-weight:400; font-size:14px; margin-right:8px}
+  p{margin:0 0 14px}
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid color-mix(in srgb, var(--accent) 35%, transparent)}
+  a:hover{border-bottom-color:var(--accent)}
+  .meta{color:var(--muted); font-size:14.5px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.88em; background:var(--code); padding:1px 5px; border-radius:4px}
+  .note{
+    background:var(--accent-soft); border-left:2px solid var(--accent);
+    padding:14px 18px; margin:22px 0; font-size:15px; border-radius:0 6px 6px 0;
+  }
+  .note p:last-child{margin-bottom:0}
+  .row{display:flex; flex-wrap:wrap; gap:8px 22px; margin:0 0 18px; font-size:15px}
+  .row span{color:var(--muted)}
+  ul{margin:0 0 14px; padding-left:20px}
+  li{margin:5px 0}
+  footer{margin-top:64px; padding-top:20px; border-top:1px solid var(--line); font-size:14.5px; color:var(--muted)}
+  footer a{margin-right:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Kuan Ling</h1>
+  <p class="tag">Systematic multi-asset research &amp; trading · Cambridge, UK</p>
+
+  <p class="lede">
+    I run a live, self-funded systematic book of fourteen strategies, and I publish the
+    research method behind it — including the parts that did not work.
+  </p>
+  <p class="meta">
+    Previously quantitative research at Wuyue Capital (Shenzhen), where I worked on the
+    join between alpha research and execution: transaction-cost analysis, slippage
+    decomposition, and the signal-horizon question of how much edge survives the cost of
+    harvesting it. Completed the MFin at Cambridge (Judge), quantitative finance track, in
+    July 2026; the degree is conferred at Congregation in January 2027.
+  </p>
+
+  <h2>The book</h2>
+  <p>
+    Fourteen strategies across U.S., U.K., Hong Kong and Korean equity indices, U.S.
+    Treasuries, commodities, G10 FX and liquid crypto majors — trend, dual and cross-asset
+    momentum, mean reversion, and macro-regime signals. Sole responsibility for research,
+    sizing, risk and execution. Roughly forty instruments, rebalanced daily, sized by
+    volatility scaling, cross-strategy correlation and drawdown budget under exposure caps
+    and regime-aware de-risking. Paper-traded from August 2025, live since September 2025.
+  </p>
+  <div class="note">
+    <p>
+      <strong>On the numbers.</strong> Performance figures published in the repository
+      describe the paper-traded configuration; the live book runs a modified version that
+      is not published, and the two are expected to differ. Reported Sharpe ratios are
+      return-to-volatility ratios computed net of modelled transaction costs and gross of
+      the risk-free rate. The
+      <a href="https://github.com/zwmjj/kuant-research#readme">repository README</a>
+      states every convention in full, including what a figure is <em>not</em>.
+    </p>
+  </div>
+
+  <h2>Published research</h2>
+  <p class="meta">
+    An open research book: fourteen self-contained studies on public data, each with a
+    pinned config, a committed reference output, and a gate that exits non-zero if any
+    metric drifts by more than 1e-3 on a re-run. Seven of the fourteen headline a signal
+    or method <em>failing</em> — including the one that breaks the book's own best signal.
+  </p>
+
+  <h3><span class="n">01</span><a href="https://github.com/zwmjj/kuant-research/blob/main/research/07_optimization_diminishing/README.md">Allocation optimization is negative value-add at small signal counts</a></h3>
+  <p>
+    Four allocation schemes on a four-signal book over a 24-month estimation window.
+    Mean–variance max-Sharpe posted the <em>highest</em> Sharpe (+0.25) while destroying
+    capital: −16.1% CAGR against a −94.2% maximum drawdown. Naive equal weighting beat
+    both inverse-volatility and minimum-variance. Estimation error on the covariance
+    dominates any theoretical benefit at this signal count × window.
+  </p>
+
+  <h3><span class="n">02</span><a href="https://github.com/zwmjj/kuant-research/blob/main/research/11_cross_market_robustness/README.md">Cross-market factor robustness: U.S. versus China A-share</a></h3>
+  <p>
+    Identical cross-sectional long/short methodology on ten U.S. sector ETFs and eight
+    CSI/SSE indices. Twelve-month momentum <em>flipped sign</em> across the two markets
+    (−0.26 U.S. against +0.36 CN) while five-month mean reversion held in both (+0.37 and
+    +0.49). All four same-signal cross-market correlations sit inside ±0.13 — genuine
+    diversification, not one premium seen twice.
+  </p>
+
+  <h3><span class="n">03</span><a href="https://github.com/zwmjj/kuant-research/blob/main/research/README.md">Research infrastructure and negative-result discipline</a></h3>
+  <p>
+    The catalogue, the reproducibility protocol, and the shared cost model. Every study
+    ships the same seven files and re-runs from a fresh clone. The value of a research
+    framework is its rejection rate, not its acceptance rate, so the negative results are
+    written up at the same length as the positive ones.
+  </p>
+
+  <h2>Background</h2>
+  <div class="row">
+    <span>2025–26</span><div>MFin, University of Cambridge (Judge) — quantitative finance track; conferred January 2027</div>
+  </div>
+  <div class="row">
+    <span>2022–25</span><div>Quantitative Research, Wuyue Capital — alpha research, then execution-aware research and microstructure integration</div>
+  </div>
+  <div class="row">
+    <span>2018–22</span><div>B.S. Mathematics (Mathematical Finance) and B.A. Quantitative Economics, UC Irvine</div>
+  </div>
+  <p class="meta">
+    Python (NumPy, pandas, statsmodels, cvxpy, numba/vectorbt), C++, SQL, Linux, Git,
+    Docker. Walk-forward cross-validation, deflated Sharpe, Newey–West HAC,
+    Benjamini–Hochberg FDR, survivorship and delisting-bias correction. English, Mandarin,
+    Cantonese. CFA Level II candidate.
+  </p>
+
+  <footer>
+    <a href="mailto:kling325@outlook.com">kling325@outlook.com</a>
+    <a href="https://github.com/zwmjj">GitHub</a>
+    <a href="https://github.com/zwmjj/kuant-research">kuant-research</a>
+  </footer>
+
+</div>
+</body>
+</html>
