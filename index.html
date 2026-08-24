@@ -48,6 +48,14 @@
   .row span{color:var(--muted)}
   ul{margin:0 0 14px; padding-left:20px}
   li{margin:5px 0}
+  dl.causes{margin:22px 0 18px; padding:0}
+  dl.causes dt{
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:13px; font-weight:650; letter-spacing:.01em;
+    color:var(--ink); margin:18px 0 4px;
+  }
+  dl.causes dt::before{content:"—"; color:var(--accent); margin-right:9px}
+  dl.causes dd{margin:0 0 0 22px; color:var(--muted); font-size:15.5px}
   footer{margin-top:64px; padding-top:20px; border-top:1px solid var(--line); font-size:14.5px; color:var(--muted)}
   footer a{margin-right:18px}
 </style>
@@ -103,7 +111,7 @@
   <p>
     Four allocation schemes on a four-signal book over a 24-month estimation window.
     Mean–variance max-Sharpe posted the <em>highest</em> Sharpe (+0.25) while destroying
-    capital: −16.1% CAGR against a −94.2% maximum drawdown. Naive equal weighting beat
+    capital: −16.3% CAGR against a −94.2% maximum drawdown. Naive equal weighting beat
     both inverse-volatility and minimum-variance. Estimation error on the covariance
     dominates any theoretical benefit at this signal count × window.
   </p>
@@ -123,6 +131,46 @@
     ships the same seven files and re-runs from a fresh clone. The value of a research
     framework is its rejection rate, not its acceptance rate, so the negative results are
     written up at the same length as the positive ones.
+  </p>
+
+  <h2>How the work is checked</h2>
+  <p>
+    Every study re-derives from data committed alongside it, with a checksum for
+    each panel. Unplug the network and all fourteen still reproduce and still pass
+    their own gate. That is a deliberately high bar, and I set it because the
+    looser version does not hold up.
+  </p>
+  <p>
+    When I last re-ran the whole book against freshly fetched data, results moved
+    for three different reasons, and only one of them was the market:
+  </p>
+  <dl class="causes">
+    <dt>A look-ahead in my own code</dt>
+    <dd>
+      Freezing a signal back-filled its first row from that asset's own future.
+      Correcting it cut a headline Sharpe roughly in half, +0.233 to +0.131. The
+      finding survived; the magnitude did not.
+    </dd>
+    <dt>A convention error</dt>
+    <dd>
+      I had been deducting the risk-free rate from dollar-neutral long/short
+      spreads. A spread like that is self-financing — the long leg is funded by
+      the short — so the deduction understated every alpha in that study by the
+      whole risk-free rate, about two points a year. One published conclusion,
+      that a single signal had the only positive alpha, did not survive it.
+    </dd>
+    <dt>The data itself</dt>
+    <dd>
+      Kenneth French restated the momentum decile series. Same code, same config,
+      same seed, different number. Pinning a configuration does not pin a result
+      if the inputs can move underneath it — which is why the inputs are now
+      committed too.
+    </dd>
+  </dl>
+  <p class="meta">
+    All three are written up in the repository, including the one that halved a
+    number I had already published. A research process is only worth as much as
+    what it does when it finds itself wrong.
   </p>
 
   <h2>Background</h2>
